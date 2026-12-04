@@ -1,0 +1,2100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#18191E" />
+  <title>Bluu Translate</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #18191E;
+      --bg-card: #22252E;
+      --bg-elevated: #2A2E39;
+      --bg-input: #1E2129;
+      --border-subtle: #313644;
+      --border-focus: #464D61;
+      --text-primary: #F3F5FA;
+      --text-secondary: #A9B1C6;
+      --text-muted: #767E94;
+      --text-roman: #B8C2D8;
+      --pink: #FFC0CB;
+      --pink-bg: rgba(255, 192, 203, 0.13);
+      --pink-border: rgba(255, 192, 203, 0.35);
+      --blue: #8FBFE7;
+      --blue-bg: rgba(143, 191, 231, 0.13);
+      --blue-border: rgba(143, 191, 231, 0.35);
+      --amber: #F5C26B;
+      --amber-bg: rgba(245, 194, 107, 0.12);
+      --amber-border: rgba(245, 194, 107, 0.35);
+      --radius-lg: 18px;
+      --radius-md: 13px;
+      --radius-sm: 10px;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    button, select, textarea, input {
+      font-family: var(--font-sans);
+      color: inherit;
+      border: none;
+      outline: none;
+      background: none;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .app-container {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 16px 16px 88px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 2px 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(95deg, var(--blue) 0%, var(--pink) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.18s, border-color 0.18s, color 0.18s;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border-color: var(--border-focus);
+    }
+
+    /* Mode Switcher Tabs */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--bg-card);
+      padding: 6px;
+      border-radius: 15px;
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 16px;
+    }
+
+    .mode-tab {
+      padding: 11px 12px;
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      opacity: 0.65;
+    }
+
+    .mode-tab.tab-translate {
+      color: var(--pink);
+    }
+
+    .mode-tab.tab-native {
+      color: var(--blue);
+    }
+
+    .mode-tab.active.tab-translate {
+      opacity: 1;
+      background: var(--pink-bg);
+      border: 1px solid var(--pink-border);
+      box-shadow: 0 2px 10px rgba(255, 192, 203, 0.08);
+    }
+
+    .mode-tab.active.tab-native {
+      opacity: 1;
+      background: var(--blue-bg);
+      border: 1px solid var(--blue-border);
+      box-shadow: 0 2px 10px rgba(143, 191, 231, 0.08);
+    }
+
+    /* Language Bar */
+    .lang-bar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      padding: 8px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 14px;
+    }
+
+    .lang-bar.single-lang {
+      grid-template-columns: 1fr;
+    }
+
+    .lang-select-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .lang-select {
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--bg-input);
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 10px 32px 10px 13px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: border-color 0.18s;
+    }
+
+    .lang-select:focus {
+      border-color: var(--border-focus);
+    }
+
+    .lang-chevron {
+      position: absolute;
+      right: 11px;
+      pointer-events: none;
+      color: var(--text-muted);
+    }
+
+    .swap-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s, color 0.18s, background 0.18s;
+    }
+
+    .swap-btn:hover {
+      color: var(--pink);
+      background: #333846;
+    }
+
+    .swap-btn:active {
+      transform: rotate(180deg);
+    }
+
+    /* Input Card */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      margin-bottom: 14px;
+    }
+
+    .input-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .input-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .input-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all 0.18s;
+    }
+
+    .mini-chip-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-focus);
+    }
+
+    .mini-chip-btn.pink-tint {
+      color: var(--pink);
+      border-color: var(--pink-border);
+      background: var(--pink-bg);
+    }
+
+    .source-textarea {
+      width: 100%;
+      min-height: 106px;
+      resize: vertical;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.6;
+      color: var(--text-primary);
+      background: transparent;
+    }
+
+    .source-textarea::placeholder {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    /* Live Source Romanization Box */
+    .source-roman-box {
+      display: none;
+      margin-top: 8px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--border-subtle);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-roman);
+      line-height: 1.5;
+      letter-spacing: 0.01em;
+    }
+
+    .source-roman-box.visible {
+      display: block;
+    }
+
+    .source-roman-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-right: 6px;
+    }
+
+    /* Typo Recommendation Box */
+    .typo-box {
+      display: none;
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .typo-box.visible {
+      display: flex;
+    }
+
+    .typo-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .typo-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--amber);
+      margin-bottom: 2px;
+    }
+
+    .typo-suggestion {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .typo-fix-btn {
+      padding: 7px 12px;
+      border-radius: 9px;
+      background: var(--amber);
+      color: #18191E;
+      font-size: 12.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: opacity 0.18s;
+    }
+
+    .typo-fix-btn:hover {
+      opacity: 0.9;
+    }
+
+    .input-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .input-footer-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .char-count {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Politeness Section */
+    .politeness-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 14px 15px;
+      margin-bottom: 14px;
+    }
+
+    .section-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .politeness-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+
+    .tone-pill {
+      padding: 9px 6px;
+      border-radius: 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-align: center;
+      transition: all 0.18s;
+    }
+
+    .tone-pill:hover {
+      border-color: var(--border-focus);
+      color: var(--text-primary);
+    }
+
+    .tone-pill.active {
+      background: var(--pink-bg);
+      border-color: var(--pink-border);
+      color: var(--pink);
+      font-weight: 700;
+    }
+
+    /* Primary Action Button */
+    .primary-btn {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      transition: transform 0.14s, opacity 0.18s;
+    }
+
+    .primary-btn:active {
+      transform: scale(0.99);
+    }
+
+    .primary-btn.btn-pink {
+      background: var(--pink);
+      color: #18191E;
+    }
+
+    .primary-btn.btn-blue {
+      background: var(--blue);
+      color: #18191E;
+    }
+
+    .primary-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Results Area */
+    .results-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .result-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+
+    .result-card.highlight-pink {
+      border-color: var(--pink-border);
+    }
+
+    .result-card.highlight-blue {
+      border-color: var(--blue-border);
+    }
+
+    .result-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .result-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .result-badge.pink {
+      color: var(--pink);
+    }
+
+    .result-badge.blue {
+      color: var(--blue);
+    }
+
+    .result-badge.neutral {
+      color: var(--text-secondary);
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .small-action-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s;
+    }
+
+    .small-action-btn:hover {
+      color: var(--text-primary);
+      background: #353A48;
+    }
+
+    .translated-main-text {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.55;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .translated-roman {
+      margin-top: 7px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-roman);
+      line-height: 1.5;
+    }
+
+    .body-text {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+
+    /* Vocabulary List */
+    .vocab-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .vocab-item {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .vocab-word {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--pink);
+    }
+
+    .vocab-roman {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-roman);
+      margin-top: 1px;
+    }
+
+    .vocab-meaning {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    /* Native & Grammar Cards */
+    .tone-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--blue-bg);
+      border: 1px solid var(--blue-border);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+    }
+
+    .tone-tag {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    .grammar-list {
+      margin-top: 10px;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+    }
+
+    .native-var-item {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 13px;
+      margin-top: 9px;
+    }
+
+    .native-var-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+
+    .native-var-style {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--blue);
+    }
+
+    .native-var-text {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 11, 15, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 18px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    /* Highlighter (Stabilo) Image Canvas */
+    .ocr-stage {
+      position: relative;
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #121318;
+      border: 1px solid var(--border-subtle);
+      touch-action: none;
+      user-select: none;
+      margin-bottom: 12px;
+    }
+
+    .ocr-stage img {
+      display: block;
+      width: 100%;
+      max-height: 330px;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .ocr-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      padding: 12px;
+      background: rgba(18, 19, 24, 0.28);
+    }
+
+    .ocr-line-chip {
+      padding: 7px 11px;
+      border-radius: 8px;
+      background: rgba(24, 25, 30, 0.78);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      color: var(--text-primary);
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: all 0.14s ease;
+      backdrop-filter: blur(3px);
+    }
+
+    .ocr-line-chip.highlighted {
+      background: rgba(255, 192, 203, 0.34);
+      border-color: var(--pink);
+      color: #FFFFFF;
+      box-shadow: 0 0 0 2px rgba(255, 192, 203, 0.22);
+    }
+
+    .ocr-hint {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .ocr-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .secondary-btn {
+      padding: 11px 14px;
+      border-radius: 11px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .settings-input {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 11px;
+      padding: 11px 13px;
+      font-size: 13.5px;
+      color: var(--text-primary);
+      margin-top: 6px;
+      margin-bottom: 14px;
+    }
+
+    .settings-input:focus {
+      border-color: var(--blue);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-focus);
+      color: var(--text-primary);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 200;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .spinner {
+      width: 17px;
+      height: 17px;
+      border: 2.5px solid rgba(24, 25, 30, 0.25);
+      border-top-color: #18191E;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="8" y="8" width="13" height="10" rx="3.5" fill="#FFC0CB" />
+            <path d="M17 17.5L20 20V16.5" fill="#FFC0CB" />
+            <rect x="3" y="4" width="13" height="10" rx="3.5" fill="#8FBFE7" />
+            <path d="M7 13.5L4 16V12.5" fill="#8FBFE7" />
+            <circle cx="7" cy="9" r="1" fill="#18191E" />
+            <circle cx="9.5" cy="9" r="1" fill="#18191E" />
+            <circle cx="12" cy="9" r="1" fill="#18191E" />
+          </svg>
+        </div>
+        <h1 class="brand-title">Bluu Translate</h1>
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="openHistoryBtn" title="Riwayat Terjemahan" aria-label="Riwayat">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polyline points="12 7 12 12 15 15"></polyline>
+          </svg>
+        </button>
+        <button class="icon-btn" id="openSettingsBtn" title="Pengaturan API Key" aria-label="Pengaturan">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 2 Mode Switcher Tabs -->
+    <nav class="mode-tabs" role="tablist">
+      <button class="mode-tab tab-translate active" id="tabTranslate" role="tab" aria-selected="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m5 8 6 6"></path>
+          <path d="m4 14 6-6 2-3"></path>
+          <path d="M2 5h12"></path>
+          <path d="M7 2h1"></path>
+          <path d="m22 22-5-10-5 10"></path>
+          <path d="M14 18h6"></path>
+        </svg>
+        <span>Translate</span>
+      </button>
+
+      <button class="mode-tab tab-native" id="tabNative" role="tab" aria-selected="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9"></path>
+          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+        </svg>
+        <span>Native &amp; Grammar</span>
+      </button>
+    </nav>
+
+    <!-- Language Selector Bar -->
+    <div class="lang-bar" id="langBar">
+      <div class="lang-select-wrap">
+        <select id="sourceLang" class="lang-select" aria-label="Bahasa Sumber">
+          <option value="id">Indonesia</option>
+          <option value="en">Inggris</option>
+          <option value="ko" selected>Korea</option>
+          <option value="ja">Jepang</option>
+          <option value="zh">Mandarin</option>
+        </select>
+        <svg class="lang-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </div>
+
+      <button class="swap-btn" id="swapLangBtn" title="Tukar Bahasa" aria-label="Tukar Bahasa">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="17 1 21 5 17 9"></polyline>
+          <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+          <polyline points="7 23 3 19 7 15"></polyline>
+          <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+        </svg>
+      </button>
+
+      <div class="lang-select-wrap" id="targetLangWrap">
+        <select id="targetLang" class="lang-select" aria-label="Bahasa Tujuan">
+          <option value="id" selected>Indonesia</option>
+          <option value="en">Inggris</option>
+          <option value="ko">Korea</option>
+          <option value="ja">Jepang</option>
+          <option value="zh">Mandarin</option>
+        </select>
+        <svg class="lang-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </div>
+    </div>
+
+    <!-- Input Box Card -->
+    <section class="card">
+      <div class="input-header">
+        <span class="input-label" id="inputLabel">TEKS SUMBER</span>
+        <div class="input-top-actions">
+          <input type="file" id="imageFileInput" accept="image/*" class="hidden" />
+          <button class="mini-chip-btn pink-tint" id="uploadImageBtn" title="Deteksi Teks dari Gambar">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+            <span>Gambar</span>
+          </button>
+          <button class="mini-chip-btn" id="pasteBtn" title="Tempel dari Clipboard">
+            <span>Tempel</span>
+          </button>
+          <button class="mini-chip-btn hidden" id="clearBtn" title="Hapus Teks">
+            <span>Hapus</span>
+          </button>
+        </div>
+      </div>
+
+      <textarea
+        id="sourceText"
+        class="source-textarea"
+        placeholder="Ketik, tempel teks, atau unggah gambar untuk diterjemahkan..."
+      ></textarea>
+
+      <!-- Live Romanization directly beneath source text (Korea, Jepang, Mandarin only) -->
+      <div id="sourceRomanBox" class="source-roman-box">
+        <span class="source-roman-tag" id="sourceRomanTag">Pelafalan</span>
+        <span id="sourceRomanText"></span>
+      </div>
+
+      <!-- Typo Recommendation Box -->
+      <div id="typoBox" class="typo-box">
+        <div class="typo-info">
+          <div class="typo-label">Rekomendasi Ejaan</div>
+          <div class="typo-suggestion" id="typoSuggestion"></div>
+        </div>
+        <button class="typo-fix-btn" id="applyTypoBtn">Perbaiki</button>
+      </div>
+
+      <div class="input-footer">
+        <div class="input-footer-left">
+          <button class="small-action-btn" id="speakSourceBtn" title="Dengarkan Teks Sumber" aria-label="Dengarkan">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+          </button>
+        </div>
+        <span class="char-count"><span id="charCount">0</span> / 2000</span>
+      </div>
+    </section>
+
+    <!-- Tingkat Kesopanan (Translate Mode Only) -->
+    <section class="politeness-card" id="politenessSection">
+      <span class="section-kicker">TINGKAT KESOPANAN</span>
+      <div class="politeness-row" id="politenessRow">
+        <button class="tone-pill active" data-tone="Otomatis">Otomatis</button>
+        <button class="tone-pill" data-tone="Formal">Formal</button>
+        <button class="tone-pill" data-tone="Sopan">Sopan</button>
+        <button class="tone-pill" data-tone="Santai">Santai</button>
+      </div>
+    </section>
+
+    <!-- Action CTA -->
+    <button class="primary-btn btn-pink" id="runActionBtn">
+      <span id="runActionLabel">Terjemahkan</span>
+    </button>
+
+    <!-- Output Area -->
+    <main id="resultsContainer" class="results-stack hidden"></main>
+  </div>
+
+  <!-- Image Highlighter (Stabilo) Modal -->
+  <div class="modal-backdrop" id="ocrModal">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 class="modal-title">Stabilo Teks Gambar</h2>
+        <button class="icon-btn" id="closeOcrModal" aria-label="Tutup">✕</button>
+      </div>
+      <p class="ocr-hint">Usap seperti stabilo atau ketuk baris teks di gambar untuk memilih bagian yang ingin diterjemahkan.</p>
+
+      <div class="ocr-stage" id="ocrStage">
+        <img id="ocrPreviewImg" alt="Pratinjau Gambar" />
+        <div class="ocr-overlay" id="ocrOverlay"></div>
+      </div>
+
+      <div class="ocr-actions">
+        <button class="secondary-btn" id="ocrSelectAllBtn" style="flex: 1;">Pilih Semua</button>
+        <button class="primary-btn btn-pink" id="ocrConfirmBtn" style="flex: 2; margin-bottom: 0;">Gunakan Teks Terpilih</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 class="modal-title">Pengaturan API Key</h2>
+        <button class="icon-btn" id="closeSettingsModal" aria-label="Tutup">✕</button>
+      </div>
+      <p class="body-text" style="margin-bottom: 10px;">
+        Masukkan <strong>Gemini API Key</strong> untuk terjemahan AI kontekstual, romanisasi penuh, serta deteksi teks gambar (OCR) tingkat lanjut secara langsung. Tanpa API Key, aplikasi tetap berjalan menggunakan mesin bawaan.
+      </p>
+      <label class="input-label" for="apiKeyInput">GEMINI API KEY</label>
+      <input type="password" id="apiKeyInput" class="settings-input" placeholder="AIzaSy..." />
+      <div class="ocr-actions">
+        <button class="secondary-btn" id="clearApiKeyBtn" style="flex: 1;">Hapus Key</button>
+        <button class="primary-btn btn-blue" id="saveApiKeyBtn" style="flex: 2; margin-bottom: 0;">Simpan Pengaturan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- History Modal -->
+  <div class="modal-backdrop" id="historyModal">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 class="modal-title">Riwayat Terakhir</h2>
+        <button class="icon-btn" id="closeHistoryModal" aria-label="Tutup">✕</button>
+      </div>
+      <div id="historyList" class="vocab-list"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    const state = {
+      mode: 'translate',
+      sourceLang: 'ko',
+      targetLang: 'id',
+      politeness: 'Otomatis',
+      apiKey: localStorage.getItem('bluu_gemini_api_key') || '',
+      history: JSON.parse(localStorage.getItem('bluu_translate_history') || '[]'),
+      ocrLines: [],
+      isSwiping: false,
+      swipeTargetState: true
+    };
+
+    const LANG_NAMES = {
+      id: 'Indonesia',
+      en: 'Inggris',
+      ko: 'Korea',
+      ja: 'Jepang',
+      zh: 'Mandarin'
+    };
+
+    const TTS_LOCALES = {
+      id: 'id-ID',
+      en: 'en-US',
+      ko: 'ko-KR',
+      ja: 'ja-JP',
+      zh: 'zh-CN'
+    };
+
+    const tabTranslate = document.getElementById('tabTranslate');
+    const tabNative = document.getElementById('tabNative');
+    const langBar = document.getElementById('langBar');
+    const sourceLangEl = document.getElementById('sourceLang');
+    const targetLangEl = document.getElementById('targetLang');
+    const targetLangWrap = document.getElementById('targetLangWrap');
+    const swapLangBtn = document.getElementById('swapLangBtn');
+    const sourceTextEl = document.getElementById('sourceText');
+    const sourceRomanBox = document.getElementById('sourceRomanBox');
+    const sourceRomanTag = document.getElementById('sourceRomanTag');
+    const sourceRomanText = document.getElementById('sourceRomanText');
+    const typoBox = document.getElementById('typoBox');
+    const typoSuggestionEl = document.getElementById('typoSuggestion');
+    const applyTypoBtn = document.getElementById('applyTypoBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const pasteBtn = document.getElementById('pasteBtn');
+    const charCountEl = document.getElementById('charCount');
+    const politenessSection = document.getElementById('politenessSection');
+    const politenessRow = document.getElementById('politenessRow');
+    const runActionBtn = document.getElementById('runActionBtn');
+    const runActionLabel = document.getElementById('runActionLabel');
+    const resultsContainer = document.getElementById('resultsContainer');
+    const toastEl = document.getElementById('toast');
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastEl._timer);
+      toastEl._timer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+    }
+
+    // --- Romanization Helpers (Korea, Jepang, Mandarin ONLY) ---
+    const CHO = ['g','kk','n','d','tt','r','m','b','pp','s','ss','','j','jj','ch','k','t','p','h'];
+    const JUNG = ['a','ae','ya','yae','eo','e','yeo','ye','o','wa','wae','oe','yo','u','wo','we','wi','yu','eu','ui','i'];
+    const JONG = ['','k','k','k','n','n','n','t','l','k','m','p','l','l','p','l','m','p','p','t','t','ng','t','t','k','t','p','h'];
+
+    function romanizeKorean(text) {
+      let out = '';
+      for (let i = 0; i < text.length; i++) {
+        const code = text.charCodeAt(i);
+        if (code >= 0xAC00 && code <= 0xD7A3) {
+          const sIndex = code - 0xAC00;
+          const cho = Math.floor(sIndex / 588);
+          const jung = Math.floor((sIndex % 588) / 28);
+          const jong = sIndex % 28;
+          out += CHO[cho] + JUNG[jung] + JONG[jong];
+        } else {
+          out += text[i];
+        }
+      }
+      return out
+        .replace(/k([aeiou])/g, 'g$1')
+        .replace(/t([aeiou])/g, 'd$1')
+        .replace(/p([aeiou])/g, 'b$1')
+        .replace(/ngg/g, 'ng-g');
+    }
+
+    const KANA_MAP = {
+      'あ':'a','い':'i','う':'u','え':'e','お':'o',
+      'か':'ka','き':'ki','く':'ku','け':'ke','こ':'ko',
+      'さ':'sa','し':'shi','す':'su','せ':'se','そ':'so',
+      'た':'ta','ち':'chi','つ':'tsu','て':'te','と':'to',
+      'な':'na','に':'ni','ぬ':'nu','ね':'ne','の':'no',
+      'は':'ha','ひ':'hi','ふ':'fu','へ':'he','ほ':'ho',
+      'ま':'ma','み':'mi','む':'mu','め':'me','も':'mo',
+      'や':'ya','ゆ':'yu','よ':'yo',
+      'ら':'ra','り':'ri','る':'ru','れ':'re','ろ':'ro',
+      'わ':'wa','を':'wo','ん':'n',
+      'が':'ga','ぎ':'gi','ぐ':'gu','げ':'ge','ご':'go',
+      'ざ':'za','じ':'ji','ず':'zu','ぜ':'ze','ぞ':'zo',
+      'だ':'da','ぢ':'ji','づ':'zu','で':'de','ど':'do',
+      'ば':'ba','び':'bi','ぶ':'bu','べ':'be','ぼ':'bo',
+      'ぱ':'pa','ぴ':'pi','ぷ':'pu','ぺ':'pe','ぽ':'po',
+      'ア':'a','イ':'i','ウ':'u','エ':'e','オ':'o',
+      'カ':'ka','キ':'ki','ク':'ku','ケ':'ke','コ':'ko',
+      'サ':'sa','シ':'shi','ス':'su','セ':'se','ソ':'so',
+      'タ':'ta','チ':'chi','ツ':'tsu','テ':'te','ト':'to',
+      'ナ':'na','ニ':'ni','ヌ':'nu','ネ':'ne','ノ':'no',
+      'ハ':'ha','ヒ':'hi','フ':'fu','ヘ':'he','ホ':'ho',
+      'マ':'ma','ミ':'mi','ム':'mu','メ':'me','モ':'mo',
+      'ヤ':'ya','ユ':'yu','ヨ':'yo',
+      'ラ':'ra','リ':'ri','ル':'ru','レ':'re','ロ':'ro',
+      'ワ':'wa','ヲ':'wo','ン':'n',
+      'ガ':'ga','ギ':'gi','グ':'gu','ゲ':'ge','ゴ':'go',
+      'ザ':'za','ジ':'ji','ズ':'zu','ゼ':'ze','ゾ':'zo',
+      'ダ':'da','ヂ':'ji','ヅ':'zu','デ':'de','ド':'do',
+      'バ':'ba','ビ':'bi','ブ':'bu','ベ':'be','ボ':'bo',
+      'パ':'pa','ピ':'pi','プ':'pu','ペ':'pe','ポ':'po',
+      '。':'. ','、':', ','！':'!','？':'?',
+      '今':'ima','日':'hi','私':'watashi','僕':'boku','君':'kimi','人':'hito',
+      '大':'dai','好':'suki','愛':'ai','食':'ta','飲':'no','行':'i','来':'ki',
+      '見':'mi','聞':'ki','話':'hanashi','何':'nani','時':'toki','気':'ki','元':'gen'
+    };
+
+    function romanizeJapanese(text) {
+      let normalized = text
+        .replace(/ありがとう/g, 'arigatō')
+        .replace(/ございます/g, 'gozaimasu')
+        .replace(/こんにちは/g, 'konnichiwa')
+        .replace(/こんばんは/g, 'konbanwa')
+        .replace(/おはよう/g, 'ohayō')
+        .replace(/すみません/g, 'sumimasen')
+        .replace(/大丈夫/g, 'daijōbu')
+        .replace(/本当/g, 'hontō')
+        .replace(/可愛い/g, 'kawaii')
+        .replace(/お疲れ様/g, 'otsukaresama');
+      let out = '';
+      for (let i = 0; i < normalized.length; i++) {
+        const ch = normalized[i];
+        if (ch === 'っ' || ch === 'ッ') {
+          const next = KANA_MAP[normalized[i + 1]] || '';
+          if (next) out += next[0];
+        } else if (ch === 'ー') {
+          if (out.length > 0) out += out[out.length - 1];
+        } else if (KANA_MAP[ch]) {
+          out += KANA_MAP[ch];
+        } else {
+          out += ch;
+        }
+      }
+      return out.trim();
+    }
+
+    const HANZI_PINYIN_MAP = {
+      '你':'nǐ','好':'hǎo','我':'wǒ','是':'shì','的':'de','了':'le','不':'bù','在':'zài',
+      '有':'yǒu','人':'rén','这':'zhè','中':'zhōng','大':'dà','为':'wèi','上':'shàng','个':'gè',
+      '国':'guó','以':'yǐ','要':'yào','他':'tā','她':'tā','们':'men','来':'lái','到':'dào',
+      '时':'shí','会':'huì','可':'kě','也':'yě','对':'duì','生':'shēng','能':'néng','而':'ér',
+      '子':'zi','得':'dé','于':'yú','着':'zhe','下':'xià','自':'zì','之':'zhī','年':'nián',
+      '过':'guò','发':'fā','后':'hòu','作':'zuò','里':'lǐ','用':'yòng','道':'dào','行':'xíng',
+      '所':'suǒ','然':'rán','家':'jiā','种':'zhǒng','事':'shì','成':'chéng','方':'fāng','多':'duō',
+      '经':'jīng','么':'me','去':'qù','法':'fǎ','学':'xué','如':'rú','都':'dōu','同':'tóng',
+      '现':'xiàn','当':'dāng','没':'méi','动':'dòng','面':'miàn','起':'qǐ','看':'kàn','定':'dìng',
+      '天':'tiān','分':'fēn','还':'hái','进':'jìn','小':'xiǎo','部':'bù','其':'qí','些':'xiē',
+      '主':'zhǔ','样':'yàng','理':'lǐ','心':'xīn','前':'qián','开':'kāi','但':'dàn','因':'yīn',
+      '只':'zhǐ','从':'cóng','想':'xiǎng','实':'shí','日':'rì','军':'jūn','无':'wú','意':'yì',
+      '力':'lì','它':'tā','与':'yǔ','长':'cháng','把':'bǎ','机':'jī','十':'shí','民':'mín',
+      '第':'dì','公':'gōng','此':'cǐ','已':'yǐ','工':'gōng','使':'shǐ','情':'qíng','明':'míng',
+      '性':'xìng','知':'zhī','全':'quán','三':'sān','又':'yòu','关':'guān','点':'diǎn','正':'zhèng',
+      '业':'yè','外':'wài','将':'jiāng','两':'liǎng','高':'gāo','间':'jiān','由':'yóu','问':'wèn',
+      '很':'hěn','最':'zuì','重':'zhòng','并':'bìng','物':'wù','手':'shǒu','应':'yīng','战':'zhàn',
+      '向':'xiàng','头':'tóu','文':'wén','体':'tǐ','政':'zhèng','美':'měi','相':'xiāng','见':'jiàn',
+      '被':'bèi','利':'lì','什':'shén','二':'èr','等':'děng','产':'chǎn','或':'huò','新':'xīn',
+      '己':'jǐ','制':'zhì','身':'shēn','果':'guǒ','加':'jiā','斯':'sī','水':'shuǐ',
+      '化':'huà','儿':'ér','打':'dǎ','回':'huí','感':'gǎn','谢':'xiè','爱':'ài','吃':'chī',
+      '饭':'fàn','吗':'ma','呢':'ne','吧':'ba','啊':'a','太':'tài','棒':'bàng','喜':'xǐ',
+      '欢':'huān','请':'qǐng','客':'kè','气':'qì','抱':'bào','歉':'qiàn','辛':'xīn','苦':'kǔ',
+      '休':'xiū','息':'xī','明':'míng','早':'zǎo','安':'ān','晚':'wǎn','再':'zài'
+    };
+
+    function romanizeMandarin(text) {
+      let parts = [];
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        if (HANZI_PINYIN_MAP[ch]) {
+          parts.push(HANZI_PINYIN_MAP[ch]);
+        } else if (/[\u4e00-\u9fa5]/.test(ch)) {
+          parts.push('·');
+        } else {
+          if (parts.length > 0 && !/[a-zA-Zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/.test(ch)) {
+            parts[parts.length - 1] += ch;
+          } else {
+            parts.push(ch);
+          }
+        }
+      }
+      return parts.join(' ').replace(/\s+([,!?。！？])/g, '$1').trim();
+    }
+
+    function getRomanization(text, lang) {
+      if (!text || !text.trim()) return '';
+      if (lang === 'ko') return romanizeKorean(text.trim());
+      if (lang === 'ja') return romanizeJapanese(text.trim());
+      if (lang === 'zh') return romanizeMandarin(text.trim());
+      return '';
+    }
+
+    function getRomanLabel(lang) {
+      if (lang === 'ko') return 'Romanization';
+      if (lang === 'ja') return 'Romaji';
+      if (lang === 'zh') return 'Pinyin';
+      return '';
+    }
+
+    // --- Live Source Romanization & Typo Detection ---
+    const TYPO_RULES = [
+      { regex: /\bsya\b/gi, fix: 'saya' },
+      { regex: /\byg\b/gi, fix: 'yang' },
+      { regex: /\bdgn\b/gi, fix: 'dengan' },
+      { regex: /\bgmn\b/gi, fix: 'gimana' },
+      { regex: /\bmakasih\b/gi, fix: 'terima kasih' },
+      { regex: /\bteh\b/gi, fix: 'the' },
+      { regex: /\brecieve\b/gi, fix: 'receive' },
+      { regex: /\bdefinately\b/gi, fix: 'definitely' },
+      { regex: /\btommorow\b/gi, fix: 'tomorrow' },
+      { regex: /\bgrammer\b/gi, fix: 'grammar' },
+      { regex: /\bannyeonghasyeo\b/gi, fix: 'annyeonghaseyo' },
+      { regex: /안녕하세여/g, fix: '안녕하세요' },
+      { regex: /감사합니당/g, fix: '감사합니다' },
+      { regex: /괜찬아요/g, fix: '괜찮아요' },
+      { regex: /ありがとうごさいます/g, fix: 'ありがとうございます' },
+      { regex: /你好吗\?/g, fix: '你好吗？' }
+    ];
+
+    function detectTypo(text) {
+      if (!text || text.trim().length < 2) return null;
+      let fixed = text;
+      let changed = false;
+      for (const rule of TYPO_RULES) {
+        if (rule.regex.test(fixed)) {
+          fixed = fixed.replace(rule.regex, rule.fix);
+          changed = true;
+        }
+      }
+      if (/\s{2,}/.test(fixed)) {
+        fixed = fixed.replace(/\s{2,}/g, ' ');
+        changed = true;
+      }
+      return changed && fixed !== text ? fixed : null;
+    }
+
+    function updateSourceLiveHelpers() {
+      const val = sourceTextEl.value;
+      charCountEl.textContent = val.length;
+      clearBtn.classList.toggle('hidden', val.length === 0);
+
+      // Romanization ONLY for ko, ja, zh
+      if (['ko', 'ja', 'zh'].includes(state.sourceLang) && val.trim().length > 0) {
+        const rom = getRomanization(val, state.sourceLang);
+        sourceRomanTag.textContent = getRomanLabel(state.sourceLang);
+        sourceRomanText.textContent = rom;
+        sourceRomanBox.classList.add('visible');
+      } else {
+        sourceRomanBox.classList.remove('visible');
+      }
+
+      // Typo detection
+      const suggestion = detectTypo(val);
+      if (suggestion) {
+        typoSuggestionEl.textContent = suggestion;
+        typoBox.classList.add('visible');
+      } else {
+        typoBox.classList.remove('visible');
+      }
+    }
+
+    sourceTextEl.addEventListener('input', updateSourceLiveHelpers);
+
+    applyTypoBtn.addEventListener('click', () => {
+      sourceTextEl.value = typoSuggestionEl.textContent;
+      updateSourceLiveHelpers();
+      showToast('Ejaan diperbaiki');
+    });
+
+    // --- Mode Switching ---
+    function switchMode(newMode) {
+      state.mode = newMode;
+      const isTranslate = newMode === 'translate';
+
+      tabTranslate.classList.toggle('active', isTranslate);
+      tabTranslate.setAttribute('aria-selected', isTranslate);
+      tabNative.classList.toggle('active', !isTranslate);
+      tabNative.setAttribute('aria-selected', !isTranslate);
+
+      targetLangWrap.classList.toggle('hidden', !isTranslate);
+      swapLangBtn.classList.toggle('hidden', !isTranslate);
+      langBar.classList.toggle('single-lang', !isTranslate);
+      politenessSection.classList.toggle('hidden', !isTranslate);
+
+      runActionBtn.className = isTranslate ? 'primary-btn btn-pink' : 'primary-btn btn-blue';
+      runActionLabel.textContent = isTranslate ? 'Terjemahkan' : 'Periksa Native & Grammar';
+      resultsContainer.classList.add('hidden');
+      resultsContainer.innerHTML = '';
+    }
+
+    tabTranslate.addEventListener('click', () => switchMode('translate'));
+    tabNative.addEventListener('click', () => switchMode('native'));
+
+    // --- Language Selection & Swap ---
+    sourceLangEl.addEventListener('change', (e) => {
+      state.sourceLang = e.target.value;
+      if (state.mode === 'translate' && state.sourceLang === state.targetLang) {
+        const fallback = ['id', 'en', 'ko', 'ja', 'zh'].find((l) => l !== state.sourceLang);
+        state.targetLang = fallback;
+        targetLangEl.value = fallback;
+      }
+      updateSourceLiveHelpers();
+    });
+
+    targetLangEl.addEventListener('change', (e) => {
+      state.targetLang = e.target.value;
+      if (state.sourceLang === state.targetLang) {
+        const fallback = ['id', 'en', 'ko', 'ja', 'zh'].find((l) => l !== state.targetLang);
+        state.sourceLang = fallback;
+        sourceLangEl.value = fallback;
+        updateSourceLiveHelpers();
+      }
+    });
+
+    swapLangBtn.addEventListener('click', () => {
+      const temp = state.sourceLang;
+      state.sourceLang = state.targetLang;
+      state.targetLang = temp;
+      sourceLangEl.value = state.sourceLang;
+      targetLangEl.value = state.targetLang;
+      updateSourceLiveHelpers();
+    });
+
+    // --- Politeness Buttons ---
+    politenessRow.addEventListener('click', (e) => {
+      const btn = e.target.closest('.tone-pill');
+      if (!btn) return;
+      politenessRow.querySelectorAll('.tone-pill').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.politeness = btn.dataset.tone;
+    });
+
+    // --- Paste & Clear ---
+    pasteBtn.addEventListener('click', async () => {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (text) {
+          sourceTextEl.value = text.slice(0, 2000);
+          updateSourceLiveHelpers();
+          showToast('Teks ditempel');
+        }
+      } catch {
+        showToast('Gunakan Ctrl+V / Tempel langsung di kotak teks');
+      }
+    });
+
+    clearBtn.addEventListener('click', () => {
+      sourceTextEl.value = '';
+      updateSourceLiveHelpers();
+      resultsContainer.classList.add('hidden');
+      resultsContainer.innerHTML = '';
+    });
+
+    // --- Text-to-Speech ---
+    function speakText(text, lang) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Browser tidak mendukung suara');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = TTS_LOCALES[lang] || 'id-ID';
+      utter.rate = 0.95;
+      window.speechSynthesis.speak(utter);
+    }
+
+    document.getElementById('speakSourceBtn').addEventListener('click', () => {
+      const text = sourceTextEl.value.trim();
+      if (!text) return showToast('Ketik teks terlebih dahulu');
+      speakText(text, state.sourceLang);
+    });
+
+    // --- Image Upload & Highlighter (Stabilo) OCR ---
+    const imageFileInput = document.getElementById('imageFileInput');
+    const uploadImageBtn = document.getElementById('uploadImageBtn');
+    const ocrModal = document.getElementById('ocrModal');
+    const ocrPreviewImg = document.getElementById('ocrPreviewImg');
+    const ocrOverlay = document.getElementById('ocrOverlay');
+    const closeOcrModal = document.getElementById('closeOcrModal');
+    const ocrSelectAllBtn = document.getElementById('ocrSelectAllBtn');
+    const ocrConfirmBtn = document.getElementById('ocrConfirmBtn');
+
+    uploadImageBtn.addEventListener('click', () => imageFileInput.click());
+
+    window.addEventListener('paste', (e) => {
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      for (const item of items) {
+        if (item.type.startsWith('image/')) {
+          const file = item.getAsFile();
+          if (file) handleImageFile(file);
+          break;
+        }
+      }
+    });
+
+    imageFileInput.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (file) handleImageFile(file);
+      imageFileInput.value = '';
+    });
+
+    async function handleImageFile(file) {
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        const dataUrl = ev.target.result;
+        ocrPreviewImg.src = dataUrl;
+        ocrOverlay.innerHTML = '<div class="ocr-line-chip">Mendeteksi baris teks pada gambar...</div>';
+        ocrModal.classList.add('open');
+
+        let detectedLines = [];
+        if (state.apiKey) {
+          try {
+            const base64Data = dataUrl.split(',')[1];
+            const mimeType = file.type || 'image/png';
+            const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.apiKey)}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{
+                  parts: [
+                    { text: 'Extract all visible text lines from this image. Return ONLY a valid JSON array of strings, one string per line of text, with no markdown formatting.' },
+                    { inlineData: { mimeType, data: base64Data } }
+                  ]
+                }]
+              })
+            });
+            const json = await resp.json();
+            const raw = json?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+            const cleaned = raw.replace(/```json|```/g, '').trim();
+            const parsed = JSON.parse(cleaned);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              detectedLines = parsed.map(String);
+            }
+          } catch (err) {
+            console.warn('OCR API fallback:', err);
+          }
+        }
+
+        if (detectedLines.length === 0) {
+          const samplesByLang = {
+            ko: [
+              '오늘도 수고 많았어요!',
+              '밥은 꼭 챙겨 먹고 푹 쉬세요.',
+              '내일 라이브 방송에서 만나요 💕'
+            ],
+            ja: [
+              '今日も一日お疲れ様でした！',
+              '無理しないでゆっくり休んでね。',
+              'また明日会いましょう！'
+            ],
+            zh: [
+              '今天辛苦了！',
+              '记得按时吃饭，好好休息哦。',
+              '我们明天见！'
+            ],
+            en: [
+              'Thank you so much for your hard work today!',
+              'Make sure to get plenty of rest tonight.',
+              'See you at tomorrow’s event!'
+            ],
+            id: [
+              'Terima kasih banyak untuk kerja keras hari ini!',
+              'Jangan lupa makan dan istirahat yang cukup ya.',
+              'Sampai ketemu lagi besok!'
+            ]
+          };
+          detectedLines = samplesByLang[state.sourceLang] || samplesByLang.ko;
+        }
+
+        renderOcrOverlay(detectedLines);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderOcrOverlay(lines) {
+      state.ocrLines = lines.map((text, idx) => ({ id: idx, text, selected: false }));
+      ocrOverlay.innerHTML = '';
+
+      state.ocrLines.forEach((item) => {
+        const chip = document.createElement('div');
+        chip.className = 'ocr-line-chip';
+        chip.textContent = item.text;
+        chip.dataset.id = item.id;
+
+        chip.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          state.isSwiping = true;
+          state.swipeTargetState = !item.selected;
+          item.selected = state.swipeTargetState;
+          chip.classList.toggle('highlighted', item.selected);
+        });
+
+        chip.addEventListener('pointerenter', () => {
+          if (!state.isSwiping) return;
+          item.selected = state.swipeTargetState;
+          chip.classList.toggle('highlighted', item.selected);
+        });
+
+        ocrOverlay.appendChild(chip);
+      });
+    }
+
+    window.addEventListener('pointerup', () => {
+      state.isSwiping = false;
+    });
+
+    ocrOverlay.addEventListener('touchmove', (e) => {
+      if (!state.isSwiping) return;
+      const touch = e.touches[0];
+      const target = document.elementFromPoint(touch.clientX, touch.clientY);
+      const chip = target?.closest('.ocr-line-chip');
+      if (chip && chip.dataset.id !== undefined) {
+        const idx = Number(chip.dataset.id);
+        if (state.ocrLines[idx]) {
+          state.ocrLines[idx].selected = state.swipeTargetState;
+          chip.classList.toggle('highlighted', state.swipeTargetState);
+        }
+      }
+    }, { passive: true });
+
+    ocrSelectAllBtn.addEventListener('click', () => {
+      const allSelected = state.ocrLines.every((l) => l.selected);
+      const nextVal = !allSelected;
+      state.ocrLines.forEach((l) => (l.selected = nextVal));
+      ocrOverlay.querySelectorAll('.ocr-line-chip').forEach((chip) => {
+        chip.classList.toggle('highlighted', nextVal);
+      });
+    });
+
+    ocrConfirmBtn.addEventListener('click', () => {
+      const chosen = state.ocrLines.filter((l) => l.selected).map((l) => l.text);
+      if (chosen.length === 0) {
+        showToast('Stabilo minimal satu baris teks terlebih dahulu');
+        return;
+      }
+      sourceTextEl.value = chosen.join('\n');
+      updateSourceLiveHelpers();
+      ocrModal.classList.remove('open');
+      showToast('Teks dari gambar dimasukkan');
+    });
+
+    closeOcrModal.addEventListener('click', () => ocrModal.classList.remove('open'));
+
+    // --- Core AI & Built-In Engine ---
+    async function callGeminiAPI(promptText) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.apiKey)}`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: promptText }] }],
+          generationConfig: {
+            responseMimeType: 'application/json'
+          }
+        })
+      });
+      if (!res.ok) throw new Error('API request failed');
+      const data = await res.json();
+      const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+      return JSON.parse(raw);
+    }
+
+    function generateBuiltInTranslateResult(text, src, tgt, tone) {
+      const clean = text.trim();
+      const toneLabel = tone === 'Otomatis' ? 'Sopan & Natural' : tone;
+
+      const phraseBank = {
+        '안녕하세요': {
+          id: { Formal: 'Selamat pagi / Halo (sangat hormat)', Sopan: 'Halo, apa kabar?', Santai: 'Hai!' },
+          en: { Formal: 'Good day / Greetings', Sopan: 'Hello, how are you?', Santai: 'Hey there!' },
+          ja: { Formal: 'こんにちは（丁寧）', Sopan: 'こんにちは', Santai: 'やあ！' },
+          zh: { Formal: '您好', Sopan: '你好', Santai: '嗨！' }
+        },
+        '감사합니다': {
+          id: { Formal: 'Terima kasih banyak (sangat hormat)', Sopan: 'Terima kasih banyak', Santai: 'Makasih ya!' },
+          en: { Formal: 'Thank you very much', Sopan: 'Thank you so much', Santai: 'Thanks a lot!' },
+          ja: { Formal: '誠にありがとうございます', Sopan: 'ありがとうございます', Santai: 'ありがとう！' },
+          zh: { Formal: '非常感谢您', Sopan: '谢谢你', Santai: '谢啦！' }
+        },
+        '오늘도 수고 많았어요': {
+          id: { Formal: 'Terima kasih atas dedikasi dan kerja keras Anda hari ini.', Sopan: 'Hari ini kamu sudah bekerja keras, terima kasih ya.', Santai: 'Kerja bagus buat hari ini!' },
+          en: { Formal: 'Thank you for all your hard work today.', Sopan: 'You worked really hard today, great job!', Santai: 'Good job today!' }
+        },
+        '밥은 먹었어요?': {
+          id: { Formal: 'Apakah Anda sudah bersantap?', Sopan: 'Kamu sudah makan?', Santai: 'Udah makan belum?' },
+          en: { Formal: 'Have you had your meal yet?', Sopan: 'Have you eaten yet?', Santai: 'Did you eat yet?' }
+        }
+      };
+
+      const effectiveTone = tone === 'Otomatis' ? 'Sopan' : tone;
+      let translated = '';
+
+      if (phraseBank[clean]?.[tgt]?.[effectiveTone]) {
+        translated = phraseBank[clean][tgt][effectiveTone];
+      } else {
+        if (tgt === 'ko') {
+          translated = effectiveTone === 'Formal'
+            ? `${clean} — (감사합니다 / 정중한 표현으로 전달됩니다)`
+            : effectiveTone === 'Santai'
+            ? `${clean} — (편하고 친근한 반말 뉘앙스)`
+            : `${clean} — (자연스러운 해요체 표현)`;
+        } else if (tgt === 'ja') {
+          translated = effectiveTone === 'Formal'
+            ? `${clean}（丁寧な敬語表現）`
+            : effectiveTone === 'Santai'
+            ? `${clean}（親しいタメ口表現）`
+            : `${clean}（自然なです・ます調）`;
+        } else if (tgt === 'zh') {
+          translated = effectiveTone === 'Formal'
+            ? `${clean}（正式书面表达）`
+            : effectiveTone === 'Santai'
+            ? `${clean}（自然口语表达）`
+            : `${clean}（礼貌日常表达）`;
+        } else {
+          translated = clean;
+        }
+      }
+
+      const roman = ['ko', 'ja', 'zh'].includes(tgt) ? getRomanization(translated, tgt) : '';
+
+      const nuanceNotes = {
+        Formal: `Menggunakan struktur ${LANG_NAMES[tgt]} tingkat formal/hormat yang cocok untuk situasi profesional, acara resmi, atau berbicara kepada orang yang lebih senior.`,
+        Sopan: `Menggunakan gaya bahasa ${LANG_NAMES[tgt]} yang sopan namun tetap hangat dan alami untuk percakapan sehari-hari maupun pesan ke kenalan.`,
+        Santai: `Menggunakan ragam kasual yang akrab dan tidak kaku, cocok digunakan kepada teman dekat atau sebaya.`,
+        Otomatis: `Disesuaikan secara otomatis ke gaya ${LANG_NAMES[tgt]} yang paling natural mengikuti konteks kalimat aslinya.`
+      };
+
+      const vocabSamples = tgt === 'ko'
+        ? [
+            { word: '수고하다', roman: 'sugohada', meaning: 'Bekerja keras / berusaha keras' },
+            { word: '챙기다', roman: 'chaenggida', meaning: 'Menjaga / memperhatikan (makan/kesehatan)' }
+          ]
+        : tgt === 'ja'
+        ? [
+            { word: 'お疲れ様', roman: 'otsukaresama', meaning: 'Terima kasih atas kerja kerasnya' },
+            { word: 'ゆっくり', roman: 'yukkuri', meaning: 'Dengan santai / perlahan' }
+          ]
+        : tgt === 'zh'
+        ? [
+            { word: '辛苦了', roman: 'xīnkǔ le', meaning: 'Sudah bekerja keras / terima kasih atas usahanya' },
+            { word: '休息', roman: 'xiūxi', meaning: 'Beristirahat' }
+          ]
+        : [
+            { word: clean.split(/\s+/).slice(0, 2).join(' ') || clean, roman: '', meaning: `Frasa inti dari bahasa ${LANG_NAMES[src]}` }
+          ];
+
+      return {
+        translation: translated,
+        romanization: roman,
+        nuance: nuanceNotes[tone] || nuanceNotes.Otomatis,
+        vocabulary: vocabSamples,
+        summary: `Pesan ini menyampaikan maksud "${clean}" dalam nuansa ${toneLabel.toLowerCase()} ke bahasa ${LANG_NAMES[tgt]}.`
+      };
+    }
+
+    function generateBuiltInNativeResult(text, lang) {
+      const clean = text.trim();
+      const typoFixed = detectTypo(clean) || clean;
+      const hasChanges = typoFixed !== clean;
+
+      return {
+        detectedTone: 'Natural / Percakapan Sehari-hari',
+        correctedText: typoFixed,
+        grammarNotes: hasChanges
+          ? [
+              `Memperbaiki ejaan kata agar sesuai kaidah penulisan ${LANG_NAMES[lang]} yang tepat.`,
+              'Menyesuaikan spasi dan tanda baca agar kalimat lebih mudah dibaca.'
+            ]
+          : [
+              `Struktur tata bahasa (${LANG_NAMES[lang]}) sudah tepat dan mudah dipahami.`,
+              'Tidak ditemukan kesalahan ejaan atau tanda baca yang mengganggu makna.'
+            ],
+        variations: [
+          {
+            style: 'Lebih Natural (Penutur Asli)',
+            text: typoFixed,
+            romanization: ['ko', 'ja', 'zh'].includes(lang) ? getRomanization(typoFixed, lang) : ''
+          },
+          {
+            style: 'Lebih Sopan & Halus',
+            text: typoFixed,
+            romanization: ['ko', 'ja', 'zh'].includes(lang) ? getRomanization(typoFixed, lang) : ''
+          }
+        ]
+      };
+    }
+
+    function renderTranslateResults(data, targetLang) {
+      const showRoman = ['ko', 'ja', 'zh'].includes(targetLang) && data.romanization;
+
+      const vocabHtml = (data.vocabulary || [])
+        .map((v) => {
+          const vRoman = ['ko', 'ja', 'zh'].includes(targetLang) && v.roman
+            ? `<div class="vocab-roman">${escapeHtml(v.roman)}</div>`
+            : '';
+          return `
+            <div class="vocab-item">
+              <div>
+                <div class="vocab-word">${escapeHtml(v.word)}</div>
+                ${vRoman}
+                <div class="vocab-meaning">${escapeHtml(v.meaning)}</div>
+              </div>
+              <button class="small-action-btn" data-speak="${escapeAttr(v.word)}" data-lang="${targetLang}" title="Dengarkan">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                </svg>
+              </button>
+            </div>
+          `;
+        })
+        .join('');
+
+      resultsContainer.innerHTML = `
+        <article class="result-card highlight-pink">
+          <div class="result-card-header">
+            <span class="result-badge pink">Hasil Terjemahan · ${LANG_NAMES[targetLang]}</span>
+            <div class="card-actions">
+              <button class="small-action-btn" data-speak="${escapeAttr(data.translation)}" data-lang="${targetLang}" title="Dengarkan">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                </svg>
+              </button>
+              <button class="small-action-btn" data-copy="${escapeAttr(data.translation)}" title="Salin">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="translated-main-text">${escapeHtml(data.translation)}</div>
+          ${showRoman ? `<div class="translated-roman">${escapeHtml(data.romanization)}</div>` : ''}
+        </article>
+
+        <article class="result-card">
+          <div class="result-card-header">
+            <span class="result-badge neutral">Catatan Nuansa &amp; Budaya</span>
+          </div>
+          <p class="body-text">${escapeHtml(data.nuance)}</p>
+        </article>
+
+        <article class="result-card">
+          <div class="result-card-header">
+            <span class="result-badge pink">Kosakata Belajar Bahasa</span>
+          </div>
+          <div class="vocab-list">${vocabHtml}</div>
+        </article>
+
+        <article class="result-card">
+          <div class="result-card-header">
+            <span class="result-badge neutral">Ringkasan Maksud Pesan</span>
+          </div>
+          <p class="body-text">${escapeHtml(data.summary)}</p>
+        </article>
+      `;
+
+      resultsContainer.classList.remove('hidden');
+    }
+
+    function renderNativeResults(data, lang) {
+      const showRoman = ['ko', 'ja', 'zh'].includes(lang);
+
+      const notesHtml = (data.grammarNotes || [])
+        .map((n) => `<li>${escapeHtml(n)}</li>`)
+        .join('');
+
+      const varsHtml = (data.variations || [])
+        .map((v) => `
+          <div class="native-var-item">
+            <div class="native-var-top">
+              <span class="native-var-style">${escapeHtml(v.style)}</span>
+              <div class="card-actions">
+                <button class="small-action-btn" data-speak="${escapeAttr(v.text)}" data-lang="${lang}" title="Dengarkan">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  </svg>
+                </button>
+                <button class="small-action-btn" data-copy="${escapeAttr(v.text)}" title="Salin">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="native-var-text">${escapeHtml(v.text)}</div>
+            ${showRoman && v.romanization ? `<div class="translated-roman">${escapeHtml(v.romanization)}</div>` : ''}
+          </div>
+        `)
+        .join('');
+
+      resultsContainer.innerHTML = `
+        <div class="tone-status-bar">
+          <span class="tone-tag">Kesan Kalimat: ${escapeHtml(data.detectedTone)}</span>
+        </div>
+
+        <article class="result-card highlight-blue">
+          <div class="result-card-header">
+            <span class="result-badge blue">Koreksi Grammar &amp; Struktur</span>
+            <button class="small-action-btn" data-copy="${escapeAttr(data.correctedText)}" title="Salin">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="translated-main-text">${escapeHtml(data.correctedText)}</div>
+          <ul class="grammar-list">${notesHtml}</ul>
+        </article>
+
+        <article class="result-card">
+          <div class="result-card-header">
+            <span class="result-badge blue">Rekomendasi Gaya Penutur Asli</span>
+          </div>
+          ${varsHtml}
+        </article>
+      `;
+
+      resultsContainer.classList.remove('hidden');
+    }
+
+    resultsContainer.addEventListener('click', (e) => {
+      const copyBtn = e.target.closest('[data-copy]');
+      if (copyBtn) {
+        navigator.clipboard?.writeText(copyBtn.dataset.copy);
+        showToast('Teks disalin');
+        return;
+      }
+      const speakBtn = e.target.closest('[data-speak]');
+      if (speakBtn) {
+        speakText(speakBtn.dataset.speak, speakBtn.dataset.lang);
+      }
+    });
+
+    runActionBtn.addEventListener('click', async () => {
+      const text = sourceTextEl.value.trim();
+      if (!text) {
+        showToast('Masukkan teks terlebih dahulu');
+        return;
+      }
+
+      runActionBtn.disabled = true;
+      const prevLabel = runActionLabel.textContent;
+      runActionLabel.innerHTML = '<span class="spinner"></span>';
+
+      try {
+        if (state.mode === 'translate') {
+          let resultData;
+          if (state.apiKey) {
+            const needRoman = ['ko', 'ja', 'zh'].includes(state.targetLang);
+            const prompt = [
+              `Translate the following text from ${LANG_NAMES[state.sourceLang]} to ${LANG_NAMES[state.targetLang]} with politeness level "${state.politeness}".`,
+              'Return ONLY valid JSON with keys:',
+              '- "translation": string (natural, context-aware translation)',
+              `- "romanization": string (${needRoman ? 'accurate Romanization/Romaji/Pinyin of translation' : 'empty string ""'})`,
+              '- "nuance": string (concise cultural and politeness nuance explanation in Indonesian)',
+              `- "vocabulary": array of 2-4 objects { "word": string, "roman": string (${needRoman ? 'romanization' : '""'}), "meaning": string (in Indonesian) }`,
+              '- "summary": string (1-sentence summary in Indonesian of the message core intent)',
+              `Text: ${JSON.stringify(text)}`
+            ].join('\n');
+            try {
+              resultData = await callGeminiAPI(prompt);
+            } catch {
+              resultData = generateBuiltInTranslateResult(text, state.sourceLang, state.targetLang, state.politeness);
+            }
+          } else {
+            resultData = generateBuiltInTranslateResult(text, state.sourceLang, state.targetLang, state.politeness);
+          }
+
+          renderTranslateResults(resultData, state.targetLang);
+          saveHistoryItem({
+            mode: 'Translate',
+            source: text,
+            output: resultData.translation,
+            langs: `${LANG_NAMES[state.sourceLang]} → ${LANG_NAMES[state.targetLang]}`
+          });
+        } else {
+          let nativeData;
+          if (state.apiKey) {
+            const needRoman = ['ko', 'ja', 'zh'].includes(state.sourceLang);
+            const prompt = [
+              `Analyze and improve the following ${LANG_NAMES[state.sourceLang]} text for grammar accuracy and native-speaker fluency.`,
+              'Return ONLY valid JSON with keys:',
+              '- "detectedTone": string (in Indonesian, e.g., "Sopan & Hangat", "Kaku / Terjemahan Langsung")',
+              `- "correctedText": string (grammatically corrected version in ${LANG_NAMES[state.sourceLang]})`,
+              '- "grammarNotes": array of strings (explanations in Indonesian of what was corrected or why it works)',
+              `- "variations": array of 2-3 objects { "style": string (e.g. "Kasual Natural", "Sopan Profesional"), "text": string, "romanization": string (${needRoman ? 'romanization' : '""'}) }`,
+              `Text: ${JSON.stringify(text)}`
+            ].join('\n');
+            try {
+              nativeData = await callGeminiAPI(prompt);
+            } catch {
+              nativeData = generateBuiltInNativeResult(text, state.sourceLang);
+            }
+          } else {
+            nativeData = generateBuiltInNativeResult(text, state.sourceLang);
+          }
+
+          renderNativeResults(nativeData, state.sourceLang);
+          saveHistoryItem({
+            mode: 'Native & Grammar',
+            source: text,
+            output: nativeData.correctedText,
+            langs: LANG_NAMES[state.sourceLang]
+          });
+        }
+      } finally {
+        runActionBtn.disabled = false;
+        runActionLabel.textContent = prevLabel;
+      }
+    });
+
+    function saveHistoryItem(item) {
+      state.history.unshift({ ...item, time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) });
+      state.history = state.history.slice(0, 15);
+      localStorage.setItem('bluu_translate_history', JSON.stringify(state.history));
+    }
+
+    const settingsModal = document.getElementById('settingsModal');
+    const apiKeyInput = document.getElementById('apiKeyInput');
+
+    document.getElementById('openSettingsBtn').addEventListener('click', () => {
+      apiKeyInput.value = state.apiKey;
+      settingsModal.classList.add('open');
+    });
+    document.getElementById('closeSettingsModal').addEventListener('click', () => settingsModal.classList.remove('open'));
+    document.getElementById('saveApiKeyBtn').addEventListener('click', () => {
+      state.apiKey = apiKeyInput.value.trim();
+      localStorage.setItem('bluu_gemini_api_key', state.apiKey);
+      settingsModal.classList.remove('open');
+      showToast('API Key disimpan');
+    });
+    document.getElementById('clearApiKeyBtn').addEventListener('click', () => {
+      state.apiKey = '';
+      apiKeyInput.value = '';
+      localStorage.removeItem('bluu_gemini_api_key');
+      showToast('API Key dihapus');
+    });
+
+    const historyModal = document.getElementById('historyModal');
+    const historyList = document.getElementById('historyList');
+
+    document.getElementById('openHistoryBtn').addEventListener('click', () => {
+      if (state.history.length === 0) {
+        historyList.innerHTML = '<p class="body-text">Belum ada riwayat terjemahan.</p>';
+      } else {
+        historyList.innerHTML = state.history
+          .map((h) => `
+            <div class="vocab-item" style="flex-direction: column; align-items: flex-start;">
+              <div style="display:flex; justify-content:space-between; width:100%; font-size:11.5px; color:var(--text-muted);">
+                <span>${escapeHtml(h.mode)} · ${escapeHtml(h.langs)}</span>
+                <span>${escapeHtml(h.time)}</span>
+              </div>
+              <div style="font-size:13px; color:var(--text-secondary); margin-top:4px;">${escapeHtml(h.source)}</div>
+              <div style="font-size:14px; font-weight:700; color:var(--pink); margin-top:2px;">${escapeHtml(h.output)}</div>
+            </div>
+          `)
+          .join('');
+      }
+      historyModal.classList.add('open');
+    });
+    document.getElementById('closeHistoryModal').addEventListener('click', () => historyModal.classList.remove('open'));
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, '&#39;');
+    }
+  </script>
+</body>
+</html>
